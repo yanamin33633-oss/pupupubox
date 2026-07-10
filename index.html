@@ -54,7 +54,7 @@
   .hero .visual img{width:100%;height:100%;object-fit:cover}
   .hero{position:relative;overflow:hidden}
   .hero .wrap{position:relative;z-index:1}
-  #ballpit{position:absolute;top:0;right:0;width:64%;height:100%;z-index:0;pointer-events:none;display:block}
+  #ballpit{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
   .hero .tagsticker{z-index:2}
   @media(max-width:840px){#ballpit{display:none}}
   .hero .tagsticker{position:absolute;left:16px;bottom:16px;background:var(--blush);border-radius:14px;padding:11px 16px;font-size:13px;font-weight:700;color:var(--ink);transform:rotate(-3deg)}
@@ -203,7 +203,7 @@
       <div class="trust">Придумано <b>двумя практикующими психологами</b> · доставка по всей России</div>
     </div>
     <div class="visual" id="heroVisual">
-      <img src="../03_Материалы_бренда/0b4927d4-f6e4-44c0-b9dc-b200e756bf5a.jpg" alt="Бокс Пу Пу Пу на подоконнике на закате">
+      <img src="assets/0b4927d4-f6e4-44c0-b9dc-b200e756bf5a.jpg" alt="Бокс Пу Пу Пу на подоконнике на закате">
       <div class="tagsticker">распакуй настроение</div>
     </div>
   </div>
@@ -295,7 +295,7 @@
     </div>
     <div class="pgrid">
       <div class="prod" id="box1">
-        <div class="ph"><span class="badge">для двоих</span><img src="../03_Материалы_бренда/a42c7eac-947e-4f96-ab8e-47db035de63b.jpg" alt="Две подруги проводят вечер вдвоём" style="object-position:center top"></div>
+        <div class="ph"><span class="badge">для двоих</span><img src="assets/a42c7eac-947e-4f96-ab8e-47db035de63b.jpg" alt="Две подруги проводят вечер вдвоём" style="object-position:center top"></div>
         <div class="body">
           <div class="tagline">для двоих</div>
           <h3>Вечер с подругой</h3>
@@ -305,7 +305,7 @@
         </div>
       </div>
       <div class="prod" id="box3">
-        <div class="ph"><span class="badge">для себя</span><img src="../03_Материалы_бренда/30a59cbc-bd32-4acc-ad3c-7f8352b3ca15.jpg" alt="Бокс вечер с собой со свечой и чаем"></div>
+        <div class="ph"><span class="badge">для себя</span><img src="assets/30a59cbc-bd32-4acc-ad3c-7f8352b3ca15.jpg" alt="Бокс вечер с собой со свечой и чаем"></div>
         <div class="body">
           <div class="tagline">для себя</div>
           <h3>Вечер с собой</h3>
@@ -320,7 +320,7 @@
 
 <section>
   <div class="wrap split">
-    <div class="img"><img src="../03_Материалы_бренда/092d722d-1449-428c-a016-49b9fac2a44f.jpg" alt="Атмосфера вечера с боксом"></div>
+    <div class="img"><img src="assets/092d722d-1449-428c-a016-49b9fac2a44f.jpg" alt="Атмосфера вечера с боксом"></div>
     <div>
       <div class="key">больше, чем подарок</div>
       <h2 style="margin-top:10px">Эмоция, которую<br>хочется <span class="fx">повторить</span></h2>
@@ -450,10 +450,10 @@ if (canvas) {
   pmrem.dispose();
 
   const cfg = {
-    count: 90,
+    count: 130,
     colors: ['#7E3B4E','#8E4A5E','#652F3F','#E8B79E','#F0D9DF'],
     minSize: 0.4, maxSize: 0.9, size0: 1.2,
-    gravity: 0.3, friction: 0.995, wallBounce: 0.25, maxVelocity: 0.12,
+    gravity: 0.3, friction: 0.995, wallBounce: 0.25, maxVelocity: 0.2,
     maxX: 10, maxY: 10, maxZ: 6, controlSphere0: true,
   };
   const N = cfg.count;
@@ -466,7 +466,7 @@ if (canvas) {
     pos[3*i+2]=THREE.MathUtils.randFloatSpread(2*cfg.maxZ); }
 
   const geo = new THREE.SphereGeometry(1,24,24);
-  const mat = new THREE.MeshPhysicalMaterial({envMap:envTex, metalness:0, roughness:0.6, clearcoat:0.3, clearcoatRoughness:0.5, transparent:true, opacity:0.6, envMapIntensity:0.7});
+  const mat = new THREE.MeshPhysicalMaterial({envMap:envTex, metalness:0, roughness:0.6, clearcoat:0.3, clearcoatRoughness:0.5, transparent:true, opacity:0.72, envMapIntensity:0.7});
   const mesh = new THREE.InstancedMesh(geo, mat, N);
   const cols = cfg.colors.map(c=>new THREE.Color(c));
   for (let i=0;i<N;i++) mesh.setColorAt(i, cols[i%cols.length]);
@@ -482,13 +482,16 @@ if (canvas) {
   const hit = new THREE.Vector3();
   window.addEventListener('pointermove', e=>{ pointer.set((e.clientX/window.innerWidth)*2-1, -(e.clientY/window.innerHeight)*2+1); });
 
-  const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), op = new THREE.Vector3(), diff = new THREE.Vector3();
+  const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), op = new THREE.Vector3(), diff = new THREE.Vector3(), p0 = new THREE.Vector3(), rep = new THREE.Vector3();
   function physics(dt){
     if (cfg.controlSphere0){ v1.fromArray(pos,0).lerp(center,0.1).toArray(pos,0); vel[0]=vel[1]=vel[2]=0; }
     const s0 = cfg.controlSphere0 ? 1 : 0;
     for (let i=s0;i<N;i++){ const b=3*i;
       v1.fromArray(pos,b); v2.fromArray(vel,b);
-      v2.y -= dt*cfg.gravity*sz[i]; v2.multiplyScalar(cfg.friction); v2.clampLength(0,cfg.maxVelocity); v1.add(v2);
+      v2.y -= dt*cfg.gravity*sz[i];
+      p0.fromArray(pos,0); rep.subVectors(v1,p0); const rd=rep.length(); const R=sz[0]+sz[i]+2.8;
+      if (rd<R && rd>0.0001){ rep.multiplyScalar((1-rd/R)*0.7/rd); v2.add(rep); }
+      v2.multiplyScalar(cfg.friction); v2.clampLength(0,cfg.maxVelocity); v1.add(v2);
       for (let j=i+1;j<N;j++){ const ob=3*j; op.fromArray(pos,ob); diff.subVectors(op,v1);
         const d=diff.length(), sr=sz[i]+sz[j];
         if (d<sr && d>0){ const ov=(sr-d)*0.5; diff.normalize(); v1.addScaledVector(diff,-ov); op.addScaledVector(diff,ov); op.toArray(pos,ob); } }
